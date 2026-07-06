@@ -17,6 +17,15 @@ app.command("/slackdance-bot-ping", async ({command, ack, respond}) => {
     await respond({text: `Pong! Like a star in the skies.\n Latency: ${latencyTime}ms.`});
 });
 
+app.command("/slackdance-bot-help", async ({command, ack, respond}) => {
+    await ack();
+    await respond({
+        text: `Available commands:
+        /slackdance-bot-ping -> Shows how fast the bot is responding.
+        /slackdance-bot-help -> Displays this message`
+    });
+});
+
 (async () => {
     await app.start();
     console.log("Bot is running rn");
