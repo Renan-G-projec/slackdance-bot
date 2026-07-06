@@ -1,0 +1,16 @@
+{
+  "name": "slackdance-bot",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Renan-G-projec",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@slack/bolt": "^4.7.3",
+    "dotenv": "^17.4.2"
+  }
+}
