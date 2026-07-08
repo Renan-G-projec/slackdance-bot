@@ -26,12 +26,23 @@ app.command("/slackdance-bot-help", async ({command, ack, respond}) => {
 });
 
 app.command("/slackdance-bot-getrandomproject", async ({command, ack, respond}) => {
-    const randomProj = Number.parseInt(Math.random() * 20000);
-    await ack();
-    const response = await axios.get(`https://stardance-api.ultimatecraw.xyz/projects/${randomProj}`);
-    await respond({
-        text: `Project Number ${response.data.id} - ${response.data.title} (${response.data.author})\nNumber of devlogs: ${response.data.devlogs}\nHours logged: ${response.data.hours}`
-    })
+    try {
+
+        const randomProj = Number.parseInt(Math.random() * 20000);
+        await ack();
+        const response = await axios.get(`https://stardance-api.ultimatecraw.xyz/projects/${randomProj}`, {
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Accept': 'application/json',
+            'Accept-Language': 'en-US,en;q=0.9'
+            }
+        });
+        await respond({
+            text: `Project Number ${response.data.id} - ${response.data.title} (${response.data.author})\nNumber of devlogs: ${response.data.devlogs}\nHours logged: ${response.data.hours}`
+        })
+    } catch (e) {
+        console.error(`[ERROR] - ${new Date()} - ${e.message}`);
+    }
 });
 
 (async () => {
